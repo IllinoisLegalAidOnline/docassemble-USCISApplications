@@ -424,7 +424,7 @@ fields:
   - ${ motion_users[i] }'s previous address is: motion_users[i].previous_same_as_first
     datatype: object_radio
     choices:
-      - motion_users[0].previous.address if defined("motion_users[0].previous.address.address") else None
+      - motion_users[0].previous.address if hasattr(motion_users[0].previous.address, "address") else None
     object labeler: |
       lambda y: y.on_one_line()
     none of the above: |
@@ -432,7 +432,7 @@ fields:
     disable others: True
     show if:
       code: |
-        defined("motion_users[i].previous.address")
+        hasattr(motion_users[0].previous.address, "address")
     default: |
       motion_users[0].previous.address if i > 0 else None
   - Previous street address: motion_users[i].previous.address.address

@@ -1544,25 +1544,25 @@ table: users.table2
 rows: users
 columns:
   - Name: |
-      row_item.name_full() if defined("row_item.name.middle") else ""
+      row_item.name_full() if hasattr(row_item.name, "middle") else ""
   - Previous names[0]: |
-      row_item.aliases[0] if defined("row_item.aliases[0].middle") else ""
+      row_item.aliases[0] if len(row_item.aliases.elements) > 0 and hasattr(row_item.aliases[0], "middle") else ""
   - Birthdate: |
-      row_item.birthdate if defined("row_item.birthdate") else ""
+      row_item.birthdate if hasattr(row_item, "birthdate") else ""
   - Previous names[1]: |
-      row_item.aliases[1] if defined("row_item.aliases[1].middle") else ""
+      row_item.aliases[1] if len(row_item.aliases.elements) > 1 and hasattr(row_item.aliases[1], "middle") else ""
   - Gender: |
-      row_item.sex if defined("row_item.sex") else ""
+      row_item.sex if hasattr(row_item, "sex") else ""
   - Mailing address: |
-      row_item.mailing_address.on_one_line() if defined("row_item.mailing_address.zip") else ""
+      row_item.mailing_address.on_one_line() if hasattr(row_item.mailing_address, "zip") else ""
   - Address: |
-      row_item.address.on_one_line() if defined("row_item.address.country") else ""
+      row_item.address.on_one_line() if hasattr(row_item.address, "country") else ""
   - Phone number: |
-      row_item.phone_number if defined("row_item.phone_number") else ""
+      row_item.phone_number if hasattr(row_item, "phone_number") else ""
   - Mobile number: |
-      row_item.mobile_number if defined("row_item.mobile_number") else ""
+      row_item.mobile_number if hasattr(row_item, "mobile_number") else ""
   - Email: |
-      row_item.email if defined("row_item.email") else ""
+      row_item.email if hasattr(row_item, "email") else ""
 edit:
   - name.middle
   - previous_names[0].middle

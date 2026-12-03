@@ -25,6 +25,7 @@ jobs:
 
   github-server-tests:
     runs-on: ubuntu-latest
+    timeout-minutes: 35
     strategy:
       matrix:
         node-version: [20.x]

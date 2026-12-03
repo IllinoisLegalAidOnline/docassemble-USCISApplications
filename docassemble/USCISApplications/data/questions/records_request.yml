@@ -249,11 +249,11 @@ attachment:
     
     # Previous Address
     - "users1_previous_address_address": |
-        % if defined('users[i].previous.address.address'):
+        % if users[i].ask_previous and hasattr(users[i].previous.address, 'address'):
         ${ users[i].previous.address.address }
         % endif
     - "users1_previous_address_unit": |
-        % if defined('users[i].previous.address.unit'):
+        % if users[i].ask_previous and hasattr(users[i].previous.address, 'unit'):
         % if users[i].previous.address.address_type == 'apt':
         Apt. ${ users[i].previous.address.unit }
         % elif users[i].previous.address.address_type == 'suite':
@@ -265,19 +265,19 @@ attachment:
         % endif
         % endif
     - "users1_previous_address_city_state": |
-        % if defined('users[i].previous.address.city'):
+        % if users[i].ask_previous and hasattr(users[i].previous.address, 'city'):
         ${ users[i].previous.address.city }, ${ users[i].previous.address.state }
         % endif
     - "users1_previous_address_country": |
-        % if defined('users[i].previous.address.address'):
+        % if users[i].ask_previous and hasattr(users[i].previous.address, 'address'):
         United States
         % endif
     - "users1_previous_address_zip": |
-        % if defined('users[i].previous.address.zip'):
+        % if users[i].ask_previous and hasattr(users[i].previous.address, 'zip'):
         ${ users[i].previous.address.zip }
         % endif
     - "users1_previous_phone_number": |
-        % if defined('users[i].previous.phone_number'):
+        % if users[i].ask_previous and hasattr(users[i].previous, 'phone_number'):
         ${ phone_number_formatted(users[i].previous.phone_number) }
         % endif
     

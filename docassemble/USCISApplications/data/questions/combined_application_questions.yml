@@ -260,7 +260,6 @@ subquestion: |
 fields:
   - Select a Country: users[i].countries_of_residence[j].name
     code: uscis_countries_list()
-      uscis_countries_list()
   # - Were you ever a **citizen** of this country?: users[i].countries_of_residence[j].was_ever_citizen
   #   datatype: yesnoradio
   # - Are you **still** a citizen of this country **today**?: users[i].countries_of_residence[j].is_still_citizen

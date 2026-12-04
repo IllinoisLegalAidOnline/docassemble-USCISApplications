@@ -10,7 +10,7 @@ version = "10.9.20"
 description = "CLS Workshop Applications"
 readme = "README.md"
 authors = [
-    { name = "Matt Newsted", email = "mnewsted@illinoislegalaid.org" },
+    { name = "Jim Graszer", email = "jim@lemmalegal.com" },
 ]
 dependencies = []
 license = "MIT"

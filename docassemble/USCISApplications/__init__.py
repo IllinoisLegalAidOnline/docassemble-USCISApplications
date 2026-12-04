@@ -1,1 +1,1 @@
-__version__ = '10.9.15'
+__import__("pkg_resources").declare_namespace(__name__)

@@ -213,7 +213,7 @@ objects:
   - users[i].eoir_59_request: ALDocument.using(title=f"{users[i]} - EOIR-59 Request for Record of Proceeding", filename=space_to_underscore(f"{users[i]} - EOIR-59 Request for Record of Proceeding"), has_addendum=False)
 ---
 code: |
-  users[i].eoir_59_request.enabled = application_kind.get('records_request')
+  users[i].eoir_59_request.enabled = application_kind.get("records_request")
 ---
 attachment:
   name: EOIR-59

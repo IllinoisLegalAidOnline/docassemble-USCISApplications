@@ -235,7 +235,7 @@ fields:
   - code: |
       [
         {
-          "label": f"What addenda should be included for {user}?", 
+          "label": f"What addenda should be included for {user}?",
           "field": user.attr_name("addenda"),
           "datatype": "checkboxes",
           "choices": [
@@ -342,7 +342,9 @@ fields:
     datatype: yesnoradio
     show if:
       code: |
-        "venezuela" in users[i].country_of_birth.lower() or "haiti" in users[i].country_of_birth.lower()
+        "venezuela" in users[i].country_of_birth.lower() or "haiti" in users[
+          i
+        ].country_of_birth.lower()
     js show if: |
       val("users[i].parents_from_venezuela") || val("users[i].one_parent_from_venezuela") ||
       val("users[i].parents_from_haiti") || val("users[i].one_parent_from_haiti")
@@ -717,7 +719,7 @@ fields:
   - code: |
       [
         {
-          "label": f"What addenda should be included for {user}?", 
+          "label": f"What addenda should be included for {user}?",
           "field": user.attr_name("addenda"),
           "datatype": "checkboxes",
           "choices": [
@@ -726,8 +728,8 @@ fields:
             {"Child of Haitian Nationality": "child_haitian_nationality"},
             {"Child of Venezuelan nationals": "child_venezuelan_nationals"},
             {"Smuggling": "smuggling"},
-            {"Affidavit of continuous residence": "continuous_residence"}
-          ]
+            {"Affidavit of continuous residence": "continuous_residence"},
+          ],
         }
         for user in users
       ]
@@ -754,12 +756,16 @@ fields:
       - EAD interim parole: ead_interim_parole
 ---
 code: |
-  users[i].application_is_approved = supervisor_overall_approval_status == "approved" or (supervisor_overall_approval_status == "mixed" and users[i] in approved_applications)
+  users[i].application_is_approved = supervisor_overall_approval_status == "approved" or (
+    supervisor_overall_approval_status == "mixed" and users[i] in approved_applications
+  )
 ---
 # Overriding the TPS/EAD application process for COV/COA only applications
 depends on:
   - users[i].application_is_approved
 code: |
-  if (application_kind.get('cov_and_coa') or application_kind.get('coa_only')) and not (application_kind.get('tps_only') or application_kind.get('ead_only')):
+  if (application_kind.get("cov_and_coa") or application_kind.get("coa_only")) and not (
+    application_kind.get("tps_only") or application_kind.get("ead_only")
+  ):
     users[i].application_is_approved = True
 ---

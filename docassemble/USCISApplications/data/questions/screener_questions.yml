@@ -44,7 +44,10 @@ fields:
   - note: |
       <h2 class="h4">Screener's Name</h2>      
   - code: |
-      screener.name_fields(person_or_business="person", show_suffix=False,)
+      screener.name_fields(
+        person_or_business="person",
+        show_suffix=False,
+      )
   - My professional role is: screener_professional_role
     datatype: radio
     choices:
@@ -157,7 +160,7 @@ fields:
   - Country of birth: users[0].country_of_birth
     input type: dropdown
     code: |
-      uscis_countries_list()  
+      uscis_countries_list()
   - Country of citizenship: users[0].country_of_citizenship
     input type: dropdown
     required: False
@@ -269,7 +272,10 @@ fields:
   - "Any encounters with CBP/ICE?": users[0].history[i].encounters 
     datatype: yesnoradio
 validation code: |
-  if users[0].history[i].exit_yes and users[0].history[i].exit_date <= users[0].history[i].entry_date:
+  if (
+    users[0].history[i].exit_yes
+    and users[0].history[i].exit_date <= users[0].history[i].entry_date
+  ):
     validation_error("Please make sure the exit date is after the entry date.")
 ---
 id: immigration history another
@@ -285,9 +291,20 @@ fields:
 ---
 code: |
   check_decade = False
-  if not users[0].history[users[0].history.number_gathered()-1].exit_yes:
-    check_decade = date_difference(starting=users[0].history[users[0].history.number_gathered()-1].entry_date, ending=today()).years >= 10
-  asylum_date = format_date(users[0].history[users[0].history.number_gathered()-1].entry_date + date_interval(years=1))
+  if not users[0].history[users[0].history.number_gathered() - 1].exit_yes:
+    check_decade = (
+      date_difference(
+        starting=users[0]
+        .history[users[0].history.number_gathered() - 1]
+        .entry_date,
+        ending=today(),
+      ).years
+      >= 10
+    )
+  asylum_date = format_date(
+    users[0].history[users[0].history.number_gathered() - 1].entry_date
+    + date_interval(years=1)
+  )
   debug_deadline = date_difference(starting=today(), ending=asylum_date).days
   asylum_deadline = date_difference(starting=today(), ending=asylum_date).days >= 60
 ---
@@ -579,7 +596,7 @@ fields:
   - Country of nationality?: users[0].children[i].country_of_nationality
     input type: dropdown
     code: |
-      uscis_countries_list()    
+      uscis_countries_list()
   - Immigration status: users[0].children[i].immigration_status 
     datatype: radio
     choices:
@@ -673,7 +690,15 @@ fields:
 ---
 code: |
   users[0].children[i].name.first
-  if not users[0].children[i].married and users[0].children[i].age_in_years() < 21 and not (users[0].children[i].country_of_birth == "United States" or users[0].children[i].immigration_status == 'USC' or users[0].children[i].immigration_status == 'Living abroad'):
+  if (
+    not users[0].children[i].married
+    and users[0].children[i].age_in_years() < 21
+    and not (
+      users[0].children[i].country_of_birth == "United States"
+      or users[0].children[i].immigration_status == "USC"
+      or users[0].children[i].immigration_status == "Living abroad"
+    )
+  ):
     users[0].children[i].sijs_lived_home
   users[0].children[i].complete = True
 ---
@@ -848,7 +873,16 @@ code: |
   users[0].criminal[i].complete = True
 ---
 code: |
-  if users[0].criminal_3a_yes or users[0].criminal_3b_yes or users[0].criminal_3d_yes or users[0].criminal_3e_yes or users[0].criminal_3f_yes or users[0].criminal_3g_yes or users[0].criminal_3i_yes or users[0].criminal_3j_yes:
+  if (
+    users[0].criminal_3a_yes
+    or users[0].criminal_3b_yes
+    or users[0].criminal_3d_yes
+    or users[0].criminal_3e_yes
+    or users[0].criminal_3f_yes
+    or users[0].criminal_3g_yes
+    or users[0].criminal_3i_yes
+    or users[0].criminal_3j_yes
+  ):
     users[0].criminal.there_are_any = True
 
   check_criminal_history = True

@@ -87,7 +87,10 @@ continue button field: fotc_agrees_to_retainer
 continue button label: I Agree
 validation code: |
   if not (users[0].fotc_scope_accompany and users[0].fotc_scope_information):
-    validation_error("You must authorize <strong>both</strong> of the first two options in order to continue. / Debe autorizar <strong>ambas</strong> de las dos primeras opciones para continuar.", field="users[0].fotc_scope_information")
+    validation_error(
+      "You must authorize <strong>both</strong> of the first two options in order to continue. / Debe autorizar <strong>ambas</strong> de las dos primeras opciones para continuar.",
+      field="users[0].fotc_scope_information",
+    )
 ---
 sets:
   - screener.name.first
@@ -109,7 +112,10 @@ fields:
     choices: |
       [signed_in_user] if user_logged_in() else []
   - code: |
-      screener.name_fields(person_or_business="person", show_suffix=False,)
+      screener.name_fields(
+        person_or_business="person",
+        show_suffix=False,
+      )
 continue button field: users[0].fotc_intake
 ---
 id: applicant name
@@ -319,7 +325,15 @@ fields:
       show if: users[0].wants_separate_case
 validation code: |
   if users[0].wants_separate_case:
-    users[0].separate_case_name_list = [rider.name.full() for rider in additional_riders if users[0].separate_case_who[rider.instanceName]] if users[0].separate_case_who.any_true() else []
+    users[0].separate_case_name_list = (
+      [
+        rider.name.full()
+        for rider in additional_riders
+        if users[0].separate_case_who[rider.instanceName]
+      ]
+      if users[0].separate_case_who.any_true()
+      else []
+    )
 ---
 id: attorney search
 question: |

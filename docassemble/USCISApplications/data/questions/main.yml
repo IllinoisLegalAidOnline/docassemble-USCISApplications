@@ -52,8 +52,8 @@ code: |
   AL_DEFAULT_STATE = "IL"
 ---
 code: |
-  github_repo_name =  'docassemble-USCISApplications'
-  github_user = 'aidanielson'
+  github_repo_name = "docassemble-USCISApplications"
+  github_user = "aidanielson"
 ---
 code: |
   interview_short_title = "CLS Workshop Applications"
@@ -120,7 +120,7 @@ code: |
     users[0].pending_immigration
     users[0].parents_status
     if users[0].age_in_years() > 13:
-       users[0].military
+      users[0].military
     users[0].criminal_3a_yes
     check_criminal_history
     users[0].criminal.gather()
@@ -130,7 +130,12 @@ code: |
     set_progress(75)
     users[0].uvisa_5a_yes
     users[0].tvisa_6a_yes
-    if users[0].age_in_years() < 21 and not users[0].married and not users[0].has_children and not users[0].country_of_birth == 'United States':
+    if (
+      users[0].age_in_years() < 21
+      and not users[0].married
+      and not users[0].has_children
+      and not users[0].country_of_birth == "United States"
+    ):
       users[0].sijs_lived_home
     users[0].nacara_parents
     if users[0].lpr_signpost:
@@ -170,7 +175,7 @@ code: |
     set_progress(40)
     users[0].address.address
     users[0].review_nta_complete
-    
+
     nav.set_section("section_court")
     set_progress(80)
     users[0].moved_since
@@ -202,7 +207,7 @@ code: |
     nav.set_section("section_screener")
     set_progress(40)
 
-    if application_kind.get('tps_only') or application_kind.get('ead_only'):
+    if application_kind.get("tps_only") or application_kind.get("ead_only"):
       if change_kind == "no":
         change_sections
       signpost_screener
@@ -210,16 +215,18 @@ code: |
         update_sections
       for idx, user in enumerate(users):
         nav.set_section(f"users_{idx}_signpost_screen")
-        if application_kind.get('ead_only') and not application_kind.get('tps_only'):
+        if application_kind.get("ead_only") and not application_kind.get(
+          "tps_only"
+        ):
           user.ead_screening_questions
         else:
           user.tps_screening_questions
         # user.applicant_intake_worksheet_questions
-        set_progress((80/len(users.complete_elements())) * (idx + 1) + 10 )
+        set_progress((80 / len(users.complete_elements())) * (idx + 1) + 10)
         # Trigger the more detailed questions on a per-user basis
-      if application_kind.get('ead_only') and not application_kind.get('tps_only'):
+      if application_kind.get("ead_only") and not application_kind.get("tps_only"):
         review_ead_screening_questions
-      if application_kind.get('tps_only'):
+      if application_kind.get("tps_only"):
         review_tps_screening_questions
 
       # End early if all users are screened out
@@ -231,22 +238,23 @@ code: |
         else:
           waiting_screen
 
-
-      for idx,user in enumerate(users):
+      for idx, user in enumerate(users):
         nav.set_section(f"users_{idx}_signpost_app")
         if user.application_is_approved:
           user.signpost
-          if application_kind.get('tps_only') and application_kind.get('ead_only'):
+          if application_kind.get("tps_only") and application_kind.get(
+            "ead_only"
+          ):
             user.is_first_TPS_application
             user.is_first_EAD_application
-          elif application_kind.get('tps_only'):
+          elif application_kind.get("tps_only"):
             user.is_first_TPS_application
           else:
             user.is_first_EAD_application
           if user.age_in_years() < 14:
             user.parent
           user.user_reads_english
-          if application_kind.get('tps_only'):
+          if application_kind.get("tps_only"):
             user.ethnicity
           else:
             user.sex
@@ -260,10 +268,10 @@ code: |
           user.travel_documents.gather()
           user.i94_arrival_number
           user.has_been_in_immigration_proceedings
-          if application_kind.get('ead_only'):
-            #user.father_first_name
+          if application_kind.get("ead_only"):
+            # user.father_first_name
             user.previously_filed_I765
-          if application_kind.get('tps_only'):
+          if application_kind.get("tps_only"):
             if user.traveled_through_other_countries:
               user.date_entered_first_country_month
             user.have_you_ever_questions
@@ -288,27 +296,180 @@ code: |
       #           user.assets.gather()
       #         user.monthly_expenses
 
-      if application_kind.get('tps_only') and any([any([user.q8a, user.q8b, user.q8c, user.q9a, user.q9b, user.q9c, user.q10a, user.q10b, user.q10c, user.q11, user.q12a, user.q12b, user.q12c, user.q12d, user.q12e, user.q13a, user.q13b, user.q13c, user.q13d, user.q14a, user.q14b, user.q14c, user.q14d, user.q15a, user.q15b, user.q15c, user.q16, user.q17, user.q18a, user.q18b, user.q18c, user.q19, user.q20a, user.q20b, user.q20c, user.q20d, user.q20e, user.q21, user.q22, user.q23a, user.q23b, user.q23c, user.q24, user.q25, user.q26, user.q27, user.q28, user.q29, user.q30a, user.q30b, user.q30c, user.q30d, user.q30e, user.q31a, user.q31b, user.q32, user.q33, user.q34, user.q35, user.q36, user.q37a, user.q37b, user.q38a, user.q38b, user.q38c, user.q38d, user.q38e, user.q39a, user.q39b, user.q40, user.q41]) for user in users if user.application_is_approved]):
+      if application_kind.get("tps_only") and any(
+        [
+          any(
+            [
+              user.q8a,
+              user.q8b,
+              user.q8c,
+              user.q9a,
+              user.q9b,
+              user.q9c,
+              user.q10a,
+              user.q10b,
+              user.q10c,
+              user.q11,
+              user.q12a,
+              user.q12b,
+              user.q12c,
+              user.q12d,
+              user.q12e,
+              user.q13a,
+              user.q13b,
+              user.q13c,
+              user.q13d,
+              user.q14a,
+              user.q14b,
+              user.q14c,
+              user.q14d,
+              user.q15a,
+              user.q15b,
+              user.q15c,
+              user.q16,
+              user.q17,
+              user.q18a,
+              user.q18b,
+              user.q18c,
+              user.q19,
+              user.q20a,
+              user.q20b,
+              user.q20c,
+              user.q20d,
+              user.q20e,
+              user.q21,
+              user.q22,
+              user.q23a,
+              user.q23b,
+              user.q23c,
+              user.q24,
+              user.q25,
+              user.q26,
+              user.q27,
+              user.q28,
+              user.q29,
+              user.q30a,
+              user.q30b,
+              user.q30c,
+              user.q30d,
+              user.q30e,
+              user.q31a,
+              user.q31b,
+              user.q32,
+              user.q33,
+              user.q34,
+              user.q35,
+              user.q36,
+              user.q37a,
+              user.q37b,
+              user.q38a,
+              user.q38b,
+              user.q38c,
+              user.q38d,
+              user.q38e,
+              user.q39a,
+              user.q39b,
+              user.q40,
+              user.q41,
+            ]
+          )
+          for user in users
+          if user.application_is_approved
+        ]
+      ):
         for user in users:
           if user.application_is_approved:
-            if any([user.q8a, user.q8b, user.q8c, user.q9a, user.q9b, user.q9c, user.q10a, user.q10b, user.q10c, user.q11, user.q12a, user.q12b, user.q12c, user.q12d, user.q12e, user.q13a, user.q13b, user.q13c, user.q13d, user.q14a, user.q14b, user.q14c, user.q14d, user.q15a, user.q15b, user.q15c, user.q16, user.q17, user.q18a, user.q18b, user.q18c, user.q19, user.q20a, user.q20b, user.q20c, user.q20d, user.q20e, user.q21, user.q22, user.q23a, user.q23b, user.q23c, user.q24, user.q25, user.q26, user.q27, user.q28, user.q29, user.q30a, user.q30b, user.q30c, user.q30d, user.q30e, user.q31a, user.q31b, user.q32, user.q33, user.q34, user.q35, user.q36, user.q37a, user.q37b, user.q38a, user.q38b, user.q38c, user.q38d, user.q38e, user.q39a, user.q39b, user.q40, user.q41]):
+            if any(
+              [
+                user.q8a,
+                user.q8b,
+                user.q8c,
+                user.q9a,
+                user.q9b,
+                user.q9c,
+                user.q10a,
+                user.q10b,
+                user.q10c,
+                user.q11,
+                user.q12a,
+                user.q12b,
+                user.q12c,
+                user.q12d,
+                user.q12e,
+                user.q13a,
+                user.q13b,
+                user.q13c,
+                user.q13d,
+                user.q14a,
+                user.q14b,
+                user.q14c,
+                user.q14d,
+                user.q15a,
+                user.q15b,
+                user.q15c,
+                user.q16,
+                user.q17,
+                user.q18a,
+                user.q18b,
+                user.q18c,
+                user.q19,
+                user.q20a,
+                user.q20b,
+                user.q20c,
+                user.q20d,
+                user.q20e,
+                user.q21,
+                user.q22,
+                user.q23a,
+                user.q23b,
+                user.q23c,
+                user.q24,
+                user.q25,
+                user.q26,
+                user.q27,
+                user.q28,
+                user.q29,
+                user.q30a,
+                user.q30b,
+                user.q30c,
+                user.q30d,
+                user.q30e,
+                user.q31a,
+                user.q31b,
+                user.q32,
+                user.q33,
+                user.q34,
+                user.q35,
+                user.q36,
+                user.q37a,
+                user.q37b,
+                user.q38a,
+                user.q38b,
+                user.q38c,
+                user.q38d,
+                user.q38e,
+                user.q39a,
+                user.q39b,
+                user.q40,
+                user.q41,
+              ]
+            ):
               user.explain_add_explanations
 
-    
     # COV and COA
-    if application_kind.get('cov_and_coa') or application_kind.get('coa_only'): 
+    if application_kind.get("cov_and_coa") or application_kind.get("coa_only"):
       nav.set_section("section_covcoa")
       set_progress(90)
-      
+
       # Motion flow - COV or standalone COA/COA only (uses motion_users)
-      if application_kind.get('cov_and_coa') or change_kind == 'cov_and_coa':
+      if application_kind.get("cov_and_coa") or change_kind == "cov_and_coa":
         if cov_supervisor_overall_approval_status == "denied":
           cov_supervisor_kickout
           update_cov_to_coa_only
 
         else:
           create_motion_ordering
-          set_motion_order     
+          set_motion_order
           motion_users[0].address.address
           motion_users[0].mailing_address.address
           motion_users[0].previous.address.address
@@ -320,14 +481,22 @@ code: |
 
           update_reference_address
 
-      if application_kind.get('coa_only'):
-        for idx,user in enumerate(users):
+      if application_kind.get("coa_only"):
+        for idx, user in enumerate(users):
           # For COA only flows (standalone or TPS/EAD + coa_only) collect users[i] previous address
-          if application_kind.get('coa_only') or ((application_kind.get('tps_only') or application_kind.get('ead_only')) and change_kind == 'coa_only'):
+          if application_kind.get("coa_only") or (
+            (
+              application_kind.get("tps_only")
+              or application_kind.get("ead_only")
+            )
+            and change_kind == "coa_only"
+          ):
             user.address.address
             user.previous.address.address
-            if application_kind.get('tps_only') or application_kind.get('ead_only'):
-              user.application_is_approved # approved only for TPS/EAD flows
+            if application_kind.get("tps_only") or application_kind.get(
+              "ead_only"
+            ):
+              user.application_is_approved  # approved only for TPS/EAD flows
 
         illinois_move_date
         dhs.address.address
@@ -341,10 +510,10 @@ code: |
         cert_of_service
 
     # Records Request
-    if application_kind.get('records_request'):
+    if application_kind.get("records_request"):
       nav.set_section("section_records")
       records_request_intro
-      for idx,user in enumerate(users):
+      for idx, user in enumerate(users):
         user.address.address
         if user.ask_previous:
           user.previous.address.address
@@ -359,13 +528,13 @@ code: |
 
     nav.set_section("section_download")
     store_variables_snapshot(
-        persistent=True,
-        data={
-            "application_kind": application_kind,
-            "zip": showifdef("users[0].address.zip"),
-            "reached_interview_end": True,
-            "region": showifdef("region"),
-        },
+      persistent=True,
+      data={
+        "application_kind": application_kind,
+        "zip": showifdef("users[0].address.zip"),
+        "reached_interview_end": True,
+        "region": showifdef("region"),
+      },
     )
 
     children_for_retainer
@@ -404,7 +573,7 @@ code: |
       sections.append({f"users_{idx}_signpost_app": f"Application for {user}"})
     if change_kind == "no":
       sections.extend(default_sections[-1:])
-    else:  
+    else:
       sections.extend(default_sections[-2:])
     nav.set_sections(sections)
   update_sections = True
@@ -468,7 +637,9 @@ fields:
       <h2 class="h4">Interpreter's Name</h2>
     show if: interpreter_present    
   - code: |
-      interpreter.name_fields(person_or_business="person", show_if="interpreter_present", show_suffix=False)
+      interpreter.name_fields(
+        person_or_business="person", show_if="interpreter_present", show_suffix=False
+      )
   - note: |
       <h2 class="h4">Interpreter's Address</h2>
     show if: interpreter_present
@@ -570,8 +741,11 @@ fields:
       val("application_kind['cov_and_coa']") && val("application_kind['coa_only']")
 validation code: |
   if not fotc_screener:
-    if application_kind.get('cov_and_coa') and application_kind.get('coa_only'):
-      validation_error("Please select either Change of Venue (which includes COA) or Change of Address only, not both.", field="application_kind")
+    if application_kind.get("cov_and_coa") and application_kind.get("coa_only"):
+      validation_error(
+        "Please select either Change of Venue (which includes COA) or Change of Address only, not both.",
+        field="application_kind",
+      )
 ---
 id: signpost for main application questions
 continue button field: users[i].signpost
@@ -626,7 +800,10 @@ fields:
   - note: |
       <h2 class="h4">Preparer's Name</h2>      
   - code: |
-      preparer.name_fields(person_or_business="person", show_suffix=False,)
+      preparer.name_fields(
+        person_or_business="person",
+        show_suffix=False,
+      )
   - Is the preparer an attorney or accredited representative?: preparer_is_attorney
     datatype: yesnoradio
 ---
@@ -721,7 +898,7 @@ fields:
   - What was the last country you were a **resident** of before coming to the United States?: users[0].last_country_of_residence
     input type: dropdown
     code: |
-      uscis_countries_list()      
+      uscis_countries_list()
   - note: |
       <h2 class="h4">We'll get the name of the remaining applicants on the next screen</h2>
     js show if: |
@@ -764,7 +941,7 @@ fields:
   - What was the last country you were a **resident** of before coming to the United States?: users[i].last_country_of_residence
     input type: dropdown
     code: |
-      uscis_countries_list()      
+      uscis_countries_list()
 ---
 id: Has user 0 been known by a different name before?
 question: |
@@ -825,7 +1002,6 @@ code: |
 code: |
   if len(users[0].aliases.complete_elements()) >= 2:
     users[0].aliases.there_is_another = False
-
 ---
 table: users.initial_review_table
 rows: users
@@ -885,12 +1061,12 @@ depends on:
   - application_kind
 code: |
   # Compute change_kind from application_kind checkboxes for backwards compatibility
-  if application_kind.get('cov_and_coa'):
-    change_kind = 'cov_and_coa'
-  elif application_kind.get('coa_only'):
-    change_kind = 'coa_only'
+  if application_kind.get("cov_and_coa"):
+    change_kind = "cov_and_coa"
+  elif application_kind.get("coa_only"):
+    change_kind = "coa_only"
   else:
-    change_kind = 'no'
+    change_kind = "no"
 ---
 id: explain_add_explanations
 question: |
@@ -1261,8 +1437,7 @@ fields:
 continue button field: users[i].explain_add_explanations
 ---
 code: |
-  generate_downloads_task = background_action('create_downloads')
-
+  generate_downloads_task = background_action("create_downloads")
 ---
 id: waiting screen
 question: |
@@ -1282,7 +1457,11 @@ code: |
   for idx, user in enumerate(users):
     download_response[idx] = user.document_bundle.as_pdf()
   # Adding the COV workflow to users[0] only
-  if application_kind.get('cov_and_coa') or ((application_kind.get('tps_only') or application_kind.get('ead_only')) and defined('change_kind') and change_kind == 'cov_and_coa'):
+  if application_kind.get("cov_and_coa") or (
+    (application_kind.get("tps_only") or application_kind.get("ead_only"))
+    and defined("change_kind")
+    and change_kind == "cov_and_coa"
+  ):
     motion_pdfs = [download_response[0]]
     if users[0].motion_addendum.enabled:
       motion_pdfs.append(users[0].motion_addendum[0])
@@ -1291,11 +1470,11 @@ code: |
       motion_pdfs.append(mu.document_bundle.as_pdf())
     if len(motion_pdfs) > 1:
       download_response[0] = pdf_concatenate(motion_pdfs)
-  background_response_action('save_downloads', download_response=download_response)
+  background_response_action("save_downloads", download_response=download_response)
 ---
 event: save_downloads
 code: |
-  ans = action_argument('download_response')
+  ans = action_argument("download_response")
   for idx, user in enumerate(users):
     user.cached_pdf = ans[idx]
   background_response()
@@ -1402,37 +1581,86 @@ code: |
     users[i].limited_scope_retainer.enabled = False
 ---
 code: |
-  users[i].g_1145_attachment.enabled = (application_kind.get('tps_only') or application_kind.get('ead_only')) and users[i].application_is_approved
+  users[i].g_1145_attachment.enabled = (
+    application_kind.get("tps_only") or application_kind.get("ead_only")
+  ) and users[i].application_is_approved
 ---
 code: |
-  users[i].military_service_addendum.enabled = (application_kind.get('tps_only') or application_kind.get('ead_only')) and users[i].application_is_approved and (application_kind.get('tps_only') and users[i].addenda.get("military_service"))
+  users[i].military_service_addendum.enabled = (
+    (application_kind.get("tps_only") or application_kind.get("ead_only"))
+    and users[i].application_is_approved
+    and (application_kind.get("tps_only") and users[i].addenda.get("military_service"))
+  )
 ---
 code: |
-  users[i].transit_through_ca_addendum.enabled = (application_kind.get('tps_only') or application_kind.get('ead_only')) and users[i].application_is_approved and (application_kind.get('tps_only') and users[i].addenda.get("transit_through_ca"))
+  users[i].transit_through_ca_addendum.enabled = (
+    (application_kind.get("tps_only") or application_kind.get("ead_only"))
+    and users[i].application_is_approved
+    and (
+      application_kind.get("tps_only") and users[i].addenda.get("transit_through_ca")
+    )
+  )
 ---
 code: |
-  users[i].child_haitian_nationality_addendum.enabled = (application_kind.get('tps_only') or application_kind.get('ead_only')) and users[i].application_is_approved and (application_kind.get('tps_only') and users[i].addenda.get("child_haitian_nationality"))
+  users[i].child_haitian_nationality_addendum.enabled = (
+    (application_kind.get("tps_only") or application_kind.get("ead_only"))
+    and users[i].application_is_approved
+    and (
+      application_kind.get("tps_only")
+      and users[i].addenda.get("child_haitian_nationality")
+    )
+  )
 ---
 code: |
-  users[i].child_venezuelan_nationals_addendum.enabled = (application_kind.get('tps_only') or application_kind.get('ead_only')) and users[i].application_is_approved and (application_kind.get('tps_only') and users[i].addenda.get("child_venezuelan_nationals"))
+  users[i].child_venezuelan_nationals_addendum.enabled = (
+    (application_kind.get("tps_only") or application_kind.get("ead_only"))
+    and users[i].application_is_approved
+    and (
+      application_kind.get("tps_only")
+      and users[i].addenda.get("child_venezuelan_nationals")
+    )
+  )
 ---
 code: |
-  users[i].smuggling_addendum.enabled = (application_kind.get('tps_only') or application_kind.get('ead_only')) and users[i].application_is_approved and (application_kind.get('tps_only') and users[i].addenda.get("smuggling"))
+  users[i].smuggling_addendum.enabled = (
+    (application_kind.get("tps_only") or application_kind.get("ead_only"))
+    and users[i].application_is_approved
+    and (application_kind.get("tps_only") and users[i].addenda.get("smuggling"))
+  )
 ---
 code: |
-  users[i].continuous_residence_addendum.enabled = (application_kind.get('tps_only') or application_kind.get('ead_only')) and users[i].application_is_approved and (application_kind.get('tps_only') and users[i].addenda.get("continuous_residence"))
+  users[i].continuous_residence_addendum.enabled = (
+    (application_kind.get("tps_only") or application_kind.get("ead_only"))
+    and users[i].application_is_approved
+    and (
+      application_kind.get("tps_only")
+      and users[i].addenda.get("continuous_residence")
+    )
+  )
 ---
 code: |
-  users[i].ead_legal_screener.enabled = application_kind.get('ead_only') and not application_kind.get('tps_only')
+  users[i].ead_legal_screener.enabled = application_kind.get(
+    "ead_only"
+  ) and not application_kind.get("tps_only")
 ---
 code: |
-  users[i].tps_legal_screener.enabled = application_kind.get('tps_only')
+  users[i].tps_legal_screener.enabled = application_kind.get("tps_only")
 ---
 code: |
-  users[i].ead_interim_parole_addendum.enabled = application_kind.get('ead_only') and users[i].application_is_approved and (application_kind.get('ead_only') and not application_kind.get('tps_only')) and users[i].addenda["ead_interim_parole"]
+  users[i].ead_interim_parole_addendum.enabled = (
+    application_kind.get("ead_only")
+    and users[i].application_is_approved
+    and (application_kind.get("ead_only") and not application_kind.get("tps_only"))
+    and users[i].addenda["ead_interim_parole"]
+  )
 ---
 code: |
-  users[i].ead_order_of_supervision_addendum.enabled = application_kind.get('ead_only') and users[i].application_is_approved and (application_kind.get('ead_only') and not application_kind.get('tps_only')) and (users[i].eligibility_category == "ead_supervision")
+  users[i].ead_order_of_supervision_addendum.enabled = (
+    application_kind.get("ead_only")
+    and users[i].application_is_approved
+    and (application_kind.get("ead_only") and not application_kind.get("tps_only"))
+    and (users[i].eligibility_category == "ead_supervision")
+  )
 ---
 # code: |
 #   users[i].ead_asylum_checklist.enabled = application_kind in ['ead_and_tps','ead_only'] and (users[i].application_is_approved and (application_kind == "ead_only")  and (users[i].eligibility_category == "ead_asylum"))
@@ -1574,10 +1802,16 @@ code: |
     """
     country_names = [next(iter(item.values())) for item in countries_list()]
     country_names[country_names.index("Bolivia, Plurinational State of")] = "Bolivia"
-    country_names[country_names.index("Venezuela, Bolivarian Republic of")] = "Venezuela"
-    country_names[country_names.index("Congo, The Democratic Republic of the")] = "Congo (D.R.C.)"
+    country_names[country_names.index("Venezuela, Bolivarian Republic of")] = (
+      "Venezuela"
+    )
+    country_names[country_names.index("Congo, The Democratic Republic of the")] = (
+      "Congo (D.R.C.)"
+    )
     country_names[country_names.index("Iran, Islamic Republic of")] = "Iran"
-    country_names[country_names.index("Korea, Democratic People's Republic of")] = "North Korea"
+    country_names[country_names.index("Korea, Democratic People's Republic of")] = (
+      "North Korea"
+    )
     country_names[country_names.index("Korea, Republic of")] = "South Korea"
     country_names[country_names.index("Lao People's Democratic Republic")] = "Laos"
     country_names[country_names.index("Micronesia, Federated States of")] = "Micronesia"
@@ -1595,5 +1829,4 @@ code: |
     country_names.insert(0, "Haiti")
     country_names.insert(0, "Venezuela")
     return country_names
-
 ---

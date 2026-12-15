@@ -56,6 +56,46 @@ jobs:
       - run: echo "ALKiln finished starting the isolated GitHub docassemble server"
         shell: bash
 
+      - name: Install AssemblyLine and ILAO on the test server
+        timeout-minutes: 10
+        env:
+          SERVER_URL: "${{ steps.github_server.outputs.SERVER_URL }}"
+          KEY: ${{ steps.github_server.outputs.DOCASSEMBLE_DEVELOPER_API_KEY }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          for repository in \
+            https://github.com/suffolklitlab/docassemble-AssemblyLine \
+            https://github.com/IllinoisLegalAidOnline/docassemble-ILAO
+          do
+            echo "Installing $repository from main"
+            # Reload so Docassemble registers newly installed custom field types.
+            response=$(curl --fail-with-body --silent --show-error --max-time 60 \
+              -H "X-API-Key: $KEY" \
+              --data-urlencode "github_url=$repository" \
+              --data-urlencode "branch=main" \
+              --data-urlencode "restart=1" \
+              "$SERVER_URL/api/package")
+            task_id=$(jq -er '.task_id' <<< "$response")
+
+            while true; do
+              result=$(curl --fail-with-body --silent --show-error --max-time 30 \
+                --retry 10 --retry-all-errors --retry-delay 3 --retry-max-time 90 \
+                -H "X-API-Key: $KEY" \
+                --get --data-urlencode "task_id=$task_id" \
+                "$SERVER_URL/api/package_update_status")
+              if [[ $(jq -er '.status' <<< "$result") == completed ]]; then
+                if ! jq -e '.ok == true' <<< "$result" > /dev/null; then
+                  jq -r '.error_message // .log // "Package installation failed"' <<< "$result"
+                  exit 1
+                fi
+                echo "Installed $repository"
+                break
+              fi
+              sleep 5
+            done
+          done
+
       #### Developer note: You can probably leave this out
       - name: "Add a low-level user and their API key (in an env var)"
         env:
